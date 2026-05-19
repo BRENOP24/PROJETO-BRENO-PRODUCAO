@@ -7,7 +7,7 @@ $pass = getenv('DB_PASSWORD') ?: 'root';
 
 try {
     // No PostgreSQL, usamos 'pgsql' no início da string de conexão
-    $dsn = "pgsql:host=$host;port=$port;dbname=$db";
+    $dsn = "pgsql:host=$host;port=$port;dbname=$db;connect_timeout=5";
     
     $pdo = new PDO($dsn, $user, $pass);
     
